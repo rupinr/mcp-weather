@@ -22,7 +22,11 @@ extra["springAiVersion"] = "2.0.0-M2"
 
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-webclient")
+	implementation("com.github.javafaker:javafaker:1.0.2") {
+		exclude(group = "org.yaml", module = "snakeyaml")
+	}
 	implementation("org.springframework.ai:spring-ai-starter-mcp-server")
+	implementation("org.yaml:snakeyaml:2.5")
 	testImplementation("org.springframework.boot:spring-boot-starter-webclient-test")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
