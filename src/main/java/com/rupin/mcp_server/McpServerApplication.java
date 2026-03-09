@@ -14,7 +14,7 @@ public class McpServerApplication {
 	}
 
 	@Bean
-	ToolCallbackProvider weatherTools(MinimalWeatherToolService minimalWeatherToolService) {
+	ToolCallbackProvider weatherTools(FakeWeatherToolService minimalWeatherToolService) {
 		return MethodToolCallbackProvider.builder()
 				.toolObjects(minimalWeatherToolService)
 				.build();

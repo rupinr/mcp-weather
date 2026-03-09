@@ -10,15 +10,15 @@ import org.springframework.stereotype.Service;
 import com.github.javafaker.Faker;
 
 @Service
-public class MinimalWeatherToolService {
+public class FakeWeatherToolService {
 
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final Faker faker = new Faker();
 
-    @Tool(description = "Get minimal weather summary for a city")
-    public String getMinimalWeather(
+    @Tool(description = "Get weather summary for a city")
+    public String getWeather(
             @ToolParam(description = "City name") String city) {
-        Weather weather = generateWeather();
+        Weather weather = generateWeatherData();
         int temperatureC = weather.temperatureC();
         String condition = weather.condition();
         Map<String, Object> result = Map.of(
@@ -30,14 +30,14 @@ public class MinimalWeatherToolService {
         try {
             return objectMapper.writeValueAsString(result);
         } catch (JsonProcessingException e) {
-            throw new IllegalStateException("Failed to serialize minimal weather response", e);
+            throw new IllegalStateException("Failed to serialize weather response", e);
         }
     }
 
     static record Weather(int temperatureC, String condition) {
     }
 
-    private Weather generateWeather() {
+    private Weather generateWeatherData() {
         int temperatureC = faker.number().numberBetween(-10, 35);
         String condition;
         if (temperatureC <= 0) {
